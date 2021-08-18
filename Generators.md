@@ -1,0 +1,13 @@
+## Types:
+- [[DeleteQueryGenerator]]
+- [[FilterableQueryGenerator]]
+- [[GetQueryGenerator]]
+- [[IDeleteQueryGenerator]]
+- [[IGetQueryGenerator]]
+- [[IInsertQueryGenerator]]
+- [[IMetadataGenerator]]
+- [[InsertQueryGenerator]]
+- [[IUpdateQueryGenerator]]
+- [[MetadataGenerator]]
+- [[QueryGenerator]]
+- [[UpdateQueryGenerator]]
