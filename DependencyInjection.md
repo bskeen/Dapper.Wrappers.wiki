@@ -1,0 +1,4 @@
+## Types:
+- [[DapperWrappersOptions]]
+- [[ServiceCollectionExtensions]]
+- [[SupportedDatabases]]
