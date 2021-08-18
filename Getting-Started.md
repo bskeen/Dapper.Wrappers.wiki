@@ -49,4 +49,37 @@ public void ConfigureServices(IServiceCollection services)
 }
 ```
 
+It is also possible to register these types outside of the `AddDapperWrappers` call if you want to override the defaults or if one of the types requires extra configuration:
+
+```csharp
+public void ConfigureServices(IServiceCollection services)
+{
+    ...
+
+    services.AddScoped<IDbConnection>(_ =>
+        new NpgsqlConnection(Configuration.GetConnectionString("Default")));
+
+    services.AddDapperWrappers(dwOptions =>
+    {
+        dwOptions.DatabaseEngine = SupportedDatabases.PostgreSQL;
+        dwOptions.QueryContextType = typeof(MyCustomQueryContext);
+    });
+
+    ...
+}
+```
+
+If the types are registered outside of the extension methods, in general you will want to register the connection and context as scoped (so that a unique one will be provided for each request), while the formatter and generators should be registered as singletons, since one of them can be reused for all the different calls to the server.
+
+The `IServiceCollection` extensions do not register any generators. It is up to you to do so in your own code. In future releases, functionality to help with registering these types may be added to the library.
+
 ## Custom Dependency Injection
+
+When setting up dependency injection, the required types are:
+
+- `IQueryContext` (registered so that a new one is created for each request)
+- `IDbConnection` (registered so that a new one is created for each request)
+- An `IQueryFormatter` (registered as a singleton)
+- Any Query Generators that exist in your project (also declared as singletons)
+
+If you would like to see examples for any specific DI frameworks, please create an issue in the GitHub repository requesting one (or even better, submit a pull request so that it can benefit others that may need the same).
